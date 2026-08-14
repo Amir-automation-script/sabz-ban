@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سبزبان | خدمات تخصصی سم‌پاشی</title>
+    <meta name="description"
+        content="ارائه خدمات تخصصی سم پاشی منازل، باغ‌ها، فضای سبز و محیط‌های تجاری">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #2f7d32;
+            --green-dark: #174d29;
+            --green-light: #eaf5e8;
+            --lime: #8fbd3f;
+            --cream: #f8f7f1;
+            --dark: #17221b;
+            --text: #263229;
+            --muted: #748078;
+            --white: #fff;
+            --border: #e5ebe3;
+            --shadow: 0 18px 50px rgba(31, 70, 38, .09);
+            --radius: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Vazirmatn", sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.9;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 32px));
+            margin-inline: auto;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(229, 235, 227, .8);
+        }
+
+        .navbar {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--green);
+            color: white;
+            font-size: 21px;
+            box-shadow: 0 9px 25px rgba(47, 125, 50, .22);
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #59645d;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--green);
+        }
+
+        .header-btn {
+            background: var(--green);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .header-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            border: 1px solid var(--border);
+            background: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 19px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(143, 189, 63, .22), transparent 27%),
+                linear-gradient(135deg, #f6faf3 0%, #edf5e9 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px solid rgba(47, 125, 50, .1);
+            left: -120px;
+            bottom: -180px;
+        }
+
+        .hero-wrapper {
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            background: rgba(47, 125, 50, .08);
+            border: 1px solid rgba(47, 125, 50, .13);
+            padding: 6px 13px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 4.5vw, 58px);
+            line-height: 1.35;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-text {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            height: 51px;
+            padding: 0 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: white;
+            box-shadow: 0 12px 28px rgba(47, 125, 50, .2);
+        }
+
+        .btn-primary:hover {
+            background: var(--green-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--green-dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-light:hover {
+            border-color: var(--green);
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .hero-trust strong {
+            display: block;
+            color: var(--dark);
+            font-size: 17px;
+        }
+
+        /* Hero Visual */
+
+        .hero-visual {
+            position: relative;
+            height: 450px;
+            display: grid;
+            place-items: center;
+        }
+
+        .visual-card {
+            width: 390px;
+            height: 390px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #dcebd6, #b9d8ad);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 35px 80px rgba(38, 76, 41, .14);
+            position: relative;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .spray-icon {
+            font-size: 145px;
+            filter: drop-shadow(0 20px 20px rgba(31, 70, 38, .2));
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .floating-card.one {
+            top: 55px;
+            right: 10px;
+        }
+
+        .floating-card.two {
+            bottom: 60px;
+            left: 0;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* ================= COMMON ================= */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading span {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: 30px;
+            font-weight: 900;
+            margin: 5px 0 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
+            border: 1px solid var(--border);
+            padding: 27px 22px;
+            border-radius: var(--radius);
+            transition: .3s;
+            background: white;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+            border-color: rgba(47, 125, 50, .25);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--green-light);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 390px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #dcebd6, #c2dbb9);
+            display: grid;
+            place-items: center;
+            font-size: 125px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 1px solid rgba(47, 125, 50, .18);
+            bottom: -70px;
+            right: -40px;
+        }
+
+        .about-content span {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .about-content h2 {
+            font-size: 31px;
+            font-weight: 900;
+            margin: 7px 0 15px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .check-list li {
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            width: 23px;
+            height: 23px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #dcefd8;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        /* ================= CTA ================= */
+
+        .request {
+            background: var(--green-dark);
+            color: white;
+        }
+
+        .request-box {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .request-content span {
+            color: #a9d36d;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .request-content h2 {
+            font-size: 34px;
+            line-height: 1.5;
+            font-weight: 900;
+            margin: 7px 0 13px;
+        }
+
+        .request-content p {
+            color: #b6c6ba;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .phone strong {
+            color: #a9d36d;
+        }
+
+        .request-form {
+            background: white;
+            padding: 28px;
+            border-radius: 23px;
+            color: var(--text);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .16);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            border: 1px solid var(--border);
+            background: #fafcf9;
+            outline: none;
+            padding: 11px 13px;
+            border-radius: 11px;
+            font-size: 11px;
+            color: var(--text);
+            transition: .2s;
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+            background: white;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* ================= FAQ ================= */
+
+        .faq-grid {
+            max-width: 780px;
+            margin: auto;
+            display: grid;
+            gap: 10px;
+        }
+
+        details {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0 18px;
+            background: white;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 17px 0;
+            font-size: 12px;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details p {
+            color: var(--muted);
+            font-size: 11px;
+            padding: 0 0 16px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111a14;
+            color: white;
+            padding-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            color: #7d8981;
+            font-size: 11px;
+            max-width: 330px;
+            margin-top: 15px;
+        }
+
+        footer h3 {
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #7d8981;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: #a9d36d;
+        }
+
+        .copyright {
+            border-top: 1px solid #202a23;
+            padding: 18px 0;
+            text-align: center;
+            color: #647068;
+            font-size: 10px;
+        }
+
+        /* ================= TOAST ================= */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--dark);
+            color: white;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-size: 11px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .3s;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 950px) {
+
+            nav {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .hero-wrapper {
+                grid-template-columns: 1fr;
+                padding: 70px 0;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .request-box {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .container {
+                width: min(100% - 24px, 1160px);
+            }
+
+            .navbar {
+                height: 68px;
+            }
+
+            .hero-wrapper {
+                min-height: auto;
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-text {
+                font-size: 13px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .hero-trust {
+                justify-content: center;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                column-gap: 15px;
+            }
+
+            .service-icon {
+                grid-row: span 2;
+                margin-bottom: 0;
+            }
+
+            .service-link {
+                grid-column: 2;
+            }
+
+            .about-content h2 {
+                font-size: 26px;
+            }
+
+            .request-content h2 {
+                font-size: 28px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .request-form {
+                padding: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="container">
+
+            <div class="navbar">
+
+                <a href="#" class="logo">
+                    <div class="logo-icon">🌿</div>
+                    سبز<span>بان</span>
+                </a>
+
+                <nav aria-label="منوی اصلی">
+                    <ul>
+                        <li><a href="#" class="active">خانه</a></li>
+                        <li><a href="#services">خدمات</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#faq">سوالات متداول</a></li>
+                        <li><a href="#contact">تماس با ما</a></li>
+                    </ul>
+                </nav>
+
+                <a href="#request" class="header-btn">
+                    درخواست سم‌پاشی
+                </a>
+
+                <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">
+                    ☰
+                </button>
+
+            </div>
+
+            <nav id="mobileNav" style="display:none;padding-bottom:15px;" aria-label="منوی موبایل">
+                <ul style="
+                    list-style:none;
+                    background:#f5f8f3;
+                    padding:10px;
+                    border-radius:14px;
+                ">
+                    <li><a href="#" style="display:block;padding:8px;font-size:12px;">خانه</a></li>
+                    <li><a href="#services" style="display:block;padding:8px;font-size:12px;">خدمات</a></li>
+                    <li><a href="#about" style="display:block;padding:8px;font-size:12px;">درباره ما</a></li>
+                    <li><a href="#faq" style="display:block;padding:8px;font-size:12px;">سوالات متداول</a></li>
+                    <li><a href="#contact" style="display:block;padding:8px;font-size:12px;">تماس با ما</a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="hero-wrapper">
+
+                    <div class="hero-content">
+
+                        <div class="eyebrow">
+                            🌱 خدمات تخصصی کنترل آفات
+                        </div>
+
+                        <h1>
+                            محیطی سالم،
+                            <br>
+                            <span>بدون آفات</span> داشته باشید.
+                        </h1>
+
+                        <p class="hero-text">
+                            ارائه خدمات تخصصی سم‌پاشی و کنترل آفات برای منازل،
+                            باغ‌ها، فضای سبز و محیط‌های تجاری با استفاده از
+                            روش‌های ایمن و اصولی.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="#request" class="btn btn-primary">
+                                دریافت مشاوره رایگان
+                                ←
+                            </a>
+
+                            <a href="tel:02112345678" class="btn btn-light">
+                                ☎ تماس مستقیم
+                            </a>
+
+                        </div>
+
+                        <div class="hero-trust">
+
+                            <div>
+                                <strong>+۱۵۰۰</strong>
+                                پروژه موفق
+                            </div>
+
+                            <div>
+                                <strong>+۸ سال</strong>
+                                تجربه تخصصی
+                            </div>
+
+                            <div>
+                                <strong>۲۴/۷</strong>
+                                پشتیبانی
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-visual">
+
+                        <div class="visual-card">
+                            <div class="spray-icon">🌿</div>
+                        </div>
+
+                        <div class="floating-card one">
+                            ✓ استفاده از روش‌های ایمن
+                        </div>
+
+                        <div class="floating-card two">
+                            🛡️ تضمین کیفیت خدمات
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SERVICES ================= -->
+
+        <section class="services" id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span>خدمات ما</span>
+
+                    <h2>
+                        راه‌حل مناسب برای هر نوع آفت
+                    </h2>
+
+                    <p>
+                        با توجه به نوع محیط و آفت، بهترین روش کنترل و سم‌پاشی
+                        توسط کارشناسان ما انتخاب می‌شود.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+
+                        <div class="service-icon">🏠</div>
+
+                        <div>
+                            <h3>سم‌پاشی منازل</h3>
+
+                            <p>
+                                کنترل و از بین بردن حشرات و آفات در محیط‌های
+                                مسکونی با رعایت اصول ایمنی.
+                            </p>
+                        </div>
+
+                        <a href="#request" class="service-link">
+                            درخواست خدمت ←
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">🌳</div>
+
+                        <div>
+                            <h3>سم‌پاشی باغ و فضای سبز</h3>
+
+                            <p>
+                                محافظت از گیاهان، درختان و فضای سبز در برابر
+                                انواع آفات و بیماری‌ها.
+                            </p>
+                        </div>
+
+                        <a href="#request" class="service-link">
+                            درخواست خدمت ←
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">🏢</div>
+
+                        <div>
+                            <h3>سم‌پاشی اماکن تجاری</h3>
+
+                            <p>
+                                ارائه خدمات کنترل آفات برای شرکت‌ها، فروشگاه‌ها
+                                و محیط‌های تجاری.
+                            </p>
+                        </div>
+
+                        <a href="#request" class="service-link">
+                            درخواست خدمت ←
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">🦟</div>
+
+                        <div>
+                            <h3>کنترل حشرات</h3>
+
+                            <p>
+                                شناسایی و کنترل انواع حشرات مزاحم با روش‌های
+                                اصولی و کم‌خطر.
+                            </p>
+                        </div>
+
+                        <a href="#request" class="service-link">
+                            درخواست خدمت ←
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section class="about" id="about">
+
+            <div class="container">
+
+                <div class="about-grid">
+
+                    <div class="about-image">
+                        🌱
+                    </div>
+
+                    <div class="about-content">
+
+                        <span>چرا سبزبان؟</span>
+
+                        <h2>
+                            سلامت محیط شما،
+                            اولویت ماست.
+                        </h2>
+
+                        <p>
+                            ما با تکیه بر تجربه کارشناسان و استفاده از روش‌های
+                            استاندارد، تلاش می‌کنیم خدمات سم‌پاشی را با بالاترین
+                            کیفیت و کمترین آسیب به محیط ارائه کنیم.
+                        </p>
+
+                        <ul class="check-list">
+                            <li>بازدید و بررسی اولیه محیط</li>
+                            <li>استفاده از روش متناسب با نوع آفت</li>
+                            <li>استفاده اصولی از مواد و تجهیزات</li>
+                            <li>ارائه مشاوره پس از انجام خدمات</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REQUEST ================= -->
+
+        <section class="request" id="request">
+
+            <div class="container">
+
+                <div class="request-box">
+
+                    <div class="request-content">
+
+                        <span>درخواست خدمات</span>
+
+                        <h2>
+                            مشکل آفات دارید؟
+                            با ما در تماس باشید.
+                        </h2>
+
+                        <p>
+                            فرم روبه‌رو را تکمیل کنید. کارشناسان ما در سریع‌ترین
+                            زمان با شما تماس می‌گیرند.
+                        </p>
+
+                        <a href="tel:02112345678" class="phone">
+                            ☎
+                            <span>تماس مستقیم:</span>
+                            <strong>۰۲۱-۱۲۳۴۵۶۷۸</strong>
+                        </a>
+
+                    </div>
+
+
+                    <form class="request-form" id="requestForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="name">
+                                    نام و نام خانوادگی
+                                </label>
+
+                                <input
+                                    id="name"
+                                    type="text"
+                                    placeholder="مثلاً علی رضایی"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    شماره تماس
+                                </label>
+
+                                <input
+                                    id="phone"
+                                    type="tel"
+                                    placeholder="۰۹۱۲..."
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="service">
+                                    نوع خدمات موردنیاز
+                                </label>
+
+                                <select id="service" required>
+
+                                    <option value="">
+                                        انتخاب کنید
+                                    </option>
+
+                                    <option>
+                                        سم‌پاشی منزل
+                                    </option>
+
+                                    <option>
+                                        سم‌پاشی باغ و فضای سبز
+                                    </option>
+
+                                    <option>
+                                        سم‌پاشی محیط تجاری
+                                    </option>
+
+                                    <option>
+                                        کنترل حشرات
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="description">
+                                    توضیحات
+                                </label>
+
+                                <textarea
+                                    id="description"
+                                    placeholder="توضیحات بیشتر درباره مشکل..."
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit">
+                            ثبت درخواست
+                            ✓
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FAQ ================= -->
+
+        <section id="faq">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span>سوالات متداول</span>
+
+                    <h2>
+                        پاسخ سوالات شما
+                    </h2>
+
+                    <p>
+                        چند سوال متداول درباره خدمات سم‌پاشی
+                    </p>
+
+                </div>
+
+
+                <div class="faq-grid">
+
+                    <details>
+                        <summary>
+                            آیا قبل از سم‌پاشی از محیط بازدید می‌کنید؟
+                        </summary>
+
+                        <p>
+                            بله، نوع آفت و شرایط محیط بررسی می‌شود تا روش
+                            مناسب برای انجام خدمات انتخاب شود.
+                        </p>
+                    </details>
+
+
+                    <details>
+                        <summary>
+                            مدت زمان انجام سم‌پاشی چقدر است؟
+                        </summary>
+
+                        <p>
+                            زمان انجام کار با توجه به نوع خدمات و متراژ محیط
+                            متفاوت است و هنگام هماهنگی اعلام می‌شود.
+                        </p>
+                    </details>
+
+
+                    <details>
+                        <summary>
+                            چگونه می‌توانم درخواست خدمات ثبت کنم؟
+                        </summary>
+
+                        <p>
+                            می‌توانید فرم درخواست را تکمیل کنید یا مستقیماً
+                            با کارشناسان ما تماس بگیرید.
+                        </p>
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <a href="#" class="logo">
+                        <div class="logo-icon">🌿</div>
+                        سبز<span>بان</span>
+                    </a>
+
+                    <p class="footer-brand">
+                        ارائه خدمات تخصصی سم‌پاشی و کنترل آفات با هدف ایجاد
+                        محیطی سالم، ایمن و عاری از آفات.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h3>دسترسی سریع</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="#">صفحه اصلی</a></li>
+                        <li><a href="#services">خدمات</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#faq">سوالات متداول</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h3>ارتباط با ما</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+                        <li><a href="#">info@example.ir</a></li>
+                        <li>شنبه تا پنجشنبه، ۸ تا ۲۰</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+                © ۱۴۰۴ سبزبان — تمامی حقوق محفوظ است.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <div class="toast" id="toast">
+        درخواست شما با موفقیت ثبت شد ✓
+    </div>
+
+
+    <script>
+
+        // Mobile menu
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileNav = document.getElementById("mobileNav");
+
+        menuBtn.addEventListener("click", () => {
+
+            if (mobileNav.style.display === "block") {
+                mobileNav.style.display = "none";
+            } else {
+                mobileNav.style.display = "block";
+            }
+
+        });
+
+
+        // Request form
+        const requestForm = document.getElementById("requestForm");
+        const toast = document.getElementById("toast");
+
+        requestForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+
+            requestForm.reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
